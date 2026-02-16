@@ -39,6 +39,12 @@ Key objectives:
 
 ## Architecture Diagram
 
+High-level architecture image:
+
+![Dockerized Notes Application Architecture](./arch_img.png)
+
+Text-only view:
+
 ```
 ┌───────────────────────────────┐
 │            Browser            │
@@ -76,6 +82,33 @@ Key objectives:
 ## Installation / Setup Instructions
 
 > The steps below intentionally use Docker **flags** to make configuration explicit and reproducible.
+
+### Option 1: Bootstrap script (recommended)
+
+If you are using Bash (WSL, Git Bash, or macOS/Linux), you can bring the entire stack up or down with a single script.
+
+```bash
+cd docker_lab2
+chmod +x ./bootstrap-app.sh
+
+# Build images and start all services (PostgreSQL, backend, frontend)
+./bootstrap-app.sh
+
+# Start services using existing images (no rebuild)
+./bootstrap-app.sh --no-build
+
+# Tear everything down (containers + network)
+./bootstrap-app.sh --destroy
+```
+
+The script will:
+- Ensure the `notes-net` Docker network exists.
+- Create a `notes-db-data` Docker volume.
+- Start a `postgres:16-alpine` container named `notes-db` with `database/init.sql` mounted.
+- Build `notes-backend` and `notes-frontend` images.
+- Start containers `notes-backend` (port 3001) and `notes-frontend` (port 3000) with the correct `NEXT_PUBLIC_API_URL` baked in at build time.
+
+### Option 2: Manual Docker commands
 
 1. **Open the project folder**
 

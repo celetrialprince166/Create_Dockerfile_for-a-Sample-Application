@@ -43,33 +43,6 @@ High-level architecture image:
 
 ![Dockerized Notes Application Architecture](./arch_img.png)
 
-Text-only view:
-
-```
-┌───────────────────────────────┐
-│            Browser            │
-└───────────────┬───────────────┘
-                │ http://localhost:3000
-                v
-┌───────────────────────────────┐
-│   Next.js Frontend Container  │
-│   - Serves UI on :3000        │
-└───────────────┬───────────────┘
-                │ http://localhost:3001/api
-                v
-┌───────────────────────────────┐
-│   NestJS Backend Container    │
-│   - API on :3001              │
-│   - TypeORM → Postgres        │
-└───────────────┬───────────────┘
-                │ TCP 5432
-                v
-┌───────────────────────────────┐
-│   PostgreSQL Container        │
-│   - Persistent volume         │
-│   - init.sql seed + schema    │
-└───────────────────────────────┘
-```
 
 ## Prerequisites
 
